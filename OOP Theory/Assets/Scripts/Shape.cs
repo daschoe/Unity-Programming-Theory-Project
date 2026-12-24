@@ -13,6 +13,7 @@ public class Shape : MonoBehaviour
     private const float CharactersPerSecond = 10;
     protected string DisplayedText = "";
     private bool _isRunning = false;
+    private bool _canvasGone = false;
     
     Camera _mCamera;
     protected Shape(string name, string color)
@@ -61,7 +62,15 @@ public class Shape : MonoBehaviour
             Ray ray = _mCamera.ScreenPointToRay(mousePosition);
             if (Physics.Raycast(ray, out RaycastHit hit))
             {
-                if (gameObject.name == hit.collider.gameObject.name)
+                if (!_canvasGone)
+                {
+                    Component canvas = FindAnyObjectByType<Canvas>();
+                    if (canvas == null)
+                    {
+                        _canvasGone = true;
+                    }
+                }
+                if (gameObject.name == hit.collider.gameObject.name && _canvasGone)
                 {
                     DisplayText();
                 }
